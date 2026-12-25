@@ -1,59 +1,60 @@
 # CThrough
 
-A **CThrough** egy natív Windows-alkalmazás, amellyel Arduino- és ESP32-projekteket építhetsz fel blokkokból, ellenőrizheted és szerkesztheted a generált C++ kódot, szimulálhatod a működést a beépített debuggerrel, majd közvetlenül lefordíthatod és feltöltheted a programot a panelre.
+**Vizuális ESP32-fejlesztőkörnyezet Windowsra, magyar és angol felülettel.**
 
-* **Platform:** Windows x64 (hordozható `.7z` csomag, telepítő nélkül)
-* **Nyelvek:** Magyar és angol (állítható betűméretekkel)
-* **Projektformátum:** `.ctp` (támogatja a korábbi `.bf.json` fájlok megnyitását is)
+A CThrough-ban blokkokból építheted fel a programodat, miközben mellette látod a hozzá tartozó Arduino C++ kódot. Ha kijelölsz egy blokkot, a megfelelő sorok is kiemelést kapnak. A debuggerben lépésenként követheted, hogyan változnak a változók és a virtuális GPIO-lábak állapotai.
 
----
+**[Letöltés Windows 10 és 11 rendszerre (x64)](https://github.com/KaeMHUN/CThrough-Releases/releases)** · [A v0.4.2 előzetes kiadás részletei](https://github.com/KaeMHUN/CThrough-Releases/releases/tag/v0.4.2)
 
-## Indítás és telepítés
+## Első indítás
 
-1. Töltsd le a legfrissebb `CThrough-*-windows-x64.7z` csomagot.
-2. Csomagold ki teljes egészében egy tetszőleges mappába (az erőforrásmappák maradjanak a program mellett).
-3. Indítsd el a `CThrough\CThrough.exe` fájlt.
+1. A kiválasztott kiadás **Assets** részében töltsd le a `CThrough-…-windows-x64.7z` fájlt. A GitHub által készített *Source code* archívumokban nincs benne a program.
+2. Csomagold ki a teljes archívumot egy írható mappába. Hagyd az erőforrásmappákat az alkalmazás mellett.
+3. Indítsd el a **CThrough.exe** fájlt. Külön telepítőre nincs szükség.
 
-* **Első indítás:** Egy üres `NewProject` nyílik meg (a *Blink* példa a Fájl menüből tölthető be). A későbbi indításoknál a program az utoljára megnyitott projektet és az ablakméretet is megjegyzi.
-* **Automatikus mentés és helyreállítás:** Módosításkor körülbelül 10 másodpercenként biztonsági másolat készül a projektről és a C++ piszkozatról. Váratlan leállás után a helyreállítás külön projektként nyílik meg, így az eredeti fájl nem sérül.
+## Próbáld ki panel nélkül
 
----
+Első indításkor egy üres projekt fogad. A **Fájl → LED-villogtató példa** menüponttal nyisd meg a Blink mintát.
 
-## Alkalmazásfrissítés
+1. Kattints a `setup()` részben a lábat beállító blokkra. Keresd meg a kiemelt `pinMode` sort a C++ előnézetben.
+2. A `loop()` részben nézd meg, hogyan váltják egymást a kimenetet kapcsoló és a várakozó blokkok.
+3. Nyisd meg az **Ellenőrzősáv → Debugger** fület. Indítsd el a szimulációt, majd figyeld a **Virtuális lábak** oszlopban a HIGH és LOW állapotokat.
+4. Módosítsd a várakozási időt, és figyeld meg a változást a generált kódban. Mentsd el a saját változatodat `.ctp` projektként.
 
-A **Beállítások → Alkalmazásfrissítés** oldalon érhető el a beépített frissítő, amely induláskor ellenőrzi az új kiadásokat.
+A debugger blokkszintű szimulációt végez. A valódi panel időzítését és a külső eszközök működését hardveren is ellenőrizd.
 
-* Az automatikus letöltés, a kilépéskori csere és az előzetes (pre-release) verziók fogadása alapértelmezetten ki van kapcsolva.
-* Frissítéskor a régi programfájlok biztonsági mentésként a `CThrough-backup-*` mappába kerülnek, a saját projektjeid és pluginjaid érintetlenek maradnak.
-* A `v0.4.0`-ról történő első váltás kézi kicsomagolást igényel.
+## Mit építhetsz vele?
 
----
+| Feladat | Eszközök |
+| --- | --- |
+| Programlogika | Elágazások, ciklusok, változók, függvények, makrók és állapotgépek |
+| C++ szerkesztés | Osztott nézet, több forrásfájl, export és részleges visszaalakítás blokkokká |
+| Bekötés tervezése | Hardvertervező, GPIO-panelrajz és mentéskor a felismert lábakról készülő `_lábkiosztás.txt` |
+| Kijelzők | Kijelzőtervező és a beépített LiquidCrystal-blokkok virtuális karakteres LCD-je |
+| Hibakeresés | Töréspontok, előre- és visszalépés, virtuális bemenetek, változók és UART |
+| Mérés a panelen | Soros monitor, adatfigyelő és oszcilloszkóp |
+| Bővítés | Arduino-könyvtárkezelő, saját blokkok és szerkeszthető, automatikusan generált blokkok |
 
-## Főbb funkciók
+## Fordítás és feltöltés ESP32-re
 
-### Blokkszerkesztő és C++ előnézet
-Alapértelmezett nézetben balról jobbra a blokkpaletta, a folyamatábra, a blokkbeállítások és a C++ előnézet látható. A nézetek és a panelek láthatósága a **Beállítások** menüben kapcsolható.
+A fordításhoz és a feltöltéshez szükséged lesz az **Arduino CLI** programra és a megfelelő ESP32-panelcsomagra. A CThrough ESP32, ESP32-C3 és ESP32-S3 profilokat is tartalmaz.
 
-* **Szerkesztés:** `Ctrl + bal kattintás` a többes kijelöléshez, a kijelölt blokkok együtt mozgathatók. `Ctrl+C` / `Ctrl+V` másolás és beillesztés, `Del` törlés.
-* **Ágak és függvények:** A hamis ág balra, az igaz jobbra nyílik, a ciklusmag jobbra behúzott. Saját makrók és függvények a `setup()` és `loop()` mellett szerkeszthetők.
-* **Megjegyzések és súgó:** Jobb kattintással megjegyzés fűzhető a blokkokhoz (a C++ kódban külön `//` sorba kerül). Az `F1` megnyitja a kijelölt blokk súgóját.
-* **Kétnyelvű megjelenítés:** Magyar felületen a blokkok címsorában a parancs neve és a magyar megfelelője is megjelenik.
-* **Kód-szinkronizáció:** A kijelölt vagy éppen futó blokk a C++ előnézetben is kiemelést kap. Több forrásfájl és a visszavonás is támogatott.
+Ha például **DOIT ESP32 DEVKIT V1** panelt használsz, válaszd ki ezt a **Panel** listában, majd a hozzá tartozó soros portot a **Port** mezőben. Az **USB Feltöltés** után a **Konzol** fülön követheted a fordítást és a feltöltést. Megfelelően előkészített eszközön Wi-Fi OTA is használható.
 
-### Ellenőrzősáv és beépített debugger
-A fejléc **Ellenőrzősáv** gombjával egyetlen kattintással megnyitható az öt fül: **Debugger → Soros monitor → Adatfigyelő → Fordítási hibák → Konzol**.
+## Hasznos gyorsbillentyűk
 
-* **Blokkszintű szimuláció:** A debugger 5 oszlopban mutatja a vezérlést és töréspontokat, a virtuális bemeneteket, a virtuális lábakat, a változókat és az UART-kimenetet.
-* **Léptetés és visszalépés:** Az automatikus léptetés 75 ms és 10 s között állítható, és akár **32 lépést vissza is tudsz lépni**.
-* **Virtuális karakteres LCD:** A szimulátor támogatja a beépített LiquidCrystal-blokkokat, a kijelző tartalma a *Debugger → Változók* oszlopban látható.
-* *Megjegyzés: A debugger szoftveres blokkszimulációt végez, valódi JTAG-kapcsolatot vagy teljes hardveremulációt nem biztosít.*
+| Művelet | Billentyű vagy egér |
+| --- | --- |
+| Több blokk kijelölése | Ctrl + bal kattintás |
+| Másolás és beillesztés | Ctrl+C és Ctrl+V |
+| Kijelölt blokkok törlése | Del |
+| Megjegyzés hozzáadása a generált kódhoz is | Jobb kattintás a blokk címén |
+| A kijelölt blokk online súgója, ha elérhető | F1 |
 
-### Panelek, GPIO-nézet és lábkiosztás
-* **Támogatott panelek:** DOIT ESP32 DEVKIT V1, valamint általános ESP32, ESP32-C3 és ESP32-S3 profilok.
-* **Fizikai panelrajz:** A blokkbeállítások alatt látható a panel felülnézete, amely a szimulált jelszinteket is megjeleníti.
-* **Automatikus lábkiosztás:** Mentéskor a projekt mellé elkészül a `<projektnév>_lábkiosztás.txt`, amely a fizikai csatlakozósorrendben (bal és jobb oldal, az antennától az USB felé) összesíti az összes felhasznált lábat és megjegyzést.
+## Projektek és frissítések
 
-### Könyvtárak és beépített tervezők
-* **Arduino könyvtárkezelő:** A *Beállítások → Arduino könyvtárkezelő* menüben kereshetsz, telepíthetsz és eltávolíthatsz könyvtárakat, valamint elérheted az ajánlott blokkkészleteket.
-* **További eszközök:** A *Beállítások → Eszközök* menüből érhető el a hardvertervező, a kijelzőtervező, a Wi-Fi OTA, az állapotgépek, a FreeRTOS-feladatok, a megszakítások és az időzítők.
-* **Kódellenőrzés és feltöltés:** A program az Arduino CLI segítségével a háttérben fordít és tölt fel. A konzolon élőben követhető a folyamat, sikertelen vagy megszakított fordítás után a feltöltés nem indul el.
+A `.ctp` projektek JSON-formátumúak. A korábbi `.bf.json` fájlokat is megnyithatod. A program megjegyzi az utolsó projektet, váratlan leállás után pedig külön projektként állíthatod helyre a mentett piszkozatot. Megosztás előtt ellenőrizd, hogy a projekt nem tartalmaz-e Wi-Fi- vagy OTA-jelszót.
+
+A **Beállítások → Alkalmazásfrissítés** oldalon kapcsold be az **Előzetes kiadások fogadása** lehetőséget, ha a tesztverziókat is szeretnéd látni, majd válaszd az **Ellenőrzés most** gombot. A frissítő ellenőrzi a kiadási jegyzék aláírását és a csomag épségét. Az automatikus letöltést és a kilépéskori frissítést külön engedélyezheted.
+
+A v0.4.0-ról először kézzel kell áttérni egy frissítőt tartalmazó kiadásra.
